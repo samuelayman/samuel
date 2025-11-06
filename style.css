@@ -1,0 +1,549 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    direction: rtl;
+    text-align: right;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    margin: 20px 0;
+}
+
+.screen.active {
+    display: block;
+}
+
+h1, h2, h3, h4, h5 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #667eea;
+}
+
+h3 {
+    margin-top: 20px;
+    color: #667eea;
+}
+
+.menu-buttons, .dashboard-buttons, .scanner-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-container input, .search-container select {
+    flex: 1;
+}
+
+.scanner-controls {
+    margin-top: 15px;
+}
+
+button {
+    padding: 15px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%) !important;
+}
+
+.paid-btn {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%) !important;
+}
+
+.unpaid-btn {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%) !important;
+}
+
+.toggle-payment-btn {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-form {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group input {
+    flex: 1;
+}
+
+.generate-btn {
+    padding: 12px 15px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+input, select, textarea {
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+input[readonly] {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+select {
+    background-color: white;
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+#studentInfo {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.scanner-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.scanner-container {
+    text-align: center;
+}
+
+#qrCodeContainer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#qrCodeContainer #qrcode {
+    display: inline-block;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: white;
+}
+
+#teacherContent, #studentsList, #schedulesList, #availableSchedules, #classSchedulesInfo, #classAttendanceContent, #paymentStatusContent, #studentsPaymentStatus, #studentsUpdatePaymentStatus {
+    margin-top: 20px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.attendance-record, .student-card, .schedule-card, .class-attendance-section, .payment-status-card {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.schedule-card {
+    border-left: 4px solid #28a745;
+}
+
+.payment-status-card {
+    border-left: 4px solid #17a2b8;
+}
+
+.student-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.student-info {
+    flex: 1;
+}
+
+.student-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.student-actions button {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.schedule-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    gap: 5px;
+}
+
+.schedule-actions button {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.schedule-details {
+    margin: 10px 0;
+}
+
+.schedule-details p {
+    margin: 5px 0;
+}
+
+.schedule-time {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+.class-schedules-title {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.class-schedule-item {
+    background: white;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border-left: 3px solid #28a745;
+}
+
+.attendance-summary {
+    background: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.present-students, .absent-students {
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.present-students {
+    border-left: 4px solid #28a745;
+    background: #d4edda;
+}
+
+.absent-students {
+    border-left: 4px solid #dc3545;
+    background: #f8d7da;
+}
+
+.student-item {
+    padding: 8px;
+    margin: 5px 0;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.payment-status-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.payment-status-badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: white;
+}
+
+.payment-status-badge.paid {
+    background: #28a745;
+}
+
+.payment-status-badge.unpaid {
+    background: #dc3545;
+}
+
+.payment-status-badge.partial {
+    background: #ffc107;
+    color: #000;
+}
+
+.payment-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.payment-actions button {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.payment-summary {
+    display: flex;
+    justify-content: space-around;
+    background: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.payment-amount {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* إضافة التنسيق الجديد */
+.class-section {
+    margin-bottom: 30px;
+}
+
+.class-section h4 {
+    margin-top: 20px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f0f8ff;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .screen {
+        padding: 20px;
+        margin: 10px 0;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    button, input, select, textarea {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .scanner-controls {
+        flex-direction: column;
+    }
+    
+    .search-container {
+        flex-direction: column;
+    }
+    
+    .student-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .student-actions {
+        justify-content: center;
+    }
+    
+    .schedule-actions {
+        justify-content: center;
+    }
+    
+    .payment-status-info {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .payment-actions {
+        justify-content: center;
+    }
+    
+    .payment-summary {
+        flex-direction: column;
+        gap: 10px;
+    }
+  /* إضافة هذا الجزء في نهاية ملف style.css */
+.schedule-form {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.schedule-form h3 {
+    margin-top: 0;
+    color: #667eea;
+}
+
+.schedule-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    gap: 5px;
+}
+
+.schedule-actions button {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.schedule-details {
+    margin: 10px 0;
+}
+
+.schedule-details p {
+    margin: 5px 0;
+}
+
+.schedule-time {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+.class-schedules-title {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.class-schedule-item {
+    background: white;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border-left: 3px solid #28a745;
+}
+
+/* إضافة تنسيق جديد لعرض المواعيد */
+.schedule-list {
+    margin-top: 20px;
+}
+
+.schedule-item {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.schedule-item .schedule-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.schedule-item .schedule-actions {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.schedule-item .schedule-actions button {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+}
